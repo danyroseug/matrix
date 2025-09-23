@@ -1,0 +1,1268 @@
+[gd_scene load_steps=70 format=3 uid="uid://mn4scciftpnl"]
+
+[ext_resource type="Texture2D" uid="uid://b4uppuxuyeryw" path="res://textures/NormalMap.png" id="1_a202f"]
+[ext_resource type="Texture2D" uid="uid://drb84jkpmqmqs" path="res://textures/sph_normal.png" id="2_noarx"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_a202f"]
+sky_top_color = Color(0.07638224, 0.10082892, 0.13339123, 1)
+sky_horizon_color = Color(0.5043946, 0.4518888, 0.34814832, 1)
+ground_bottom_color = Color(0, 0, 0, 1)
+ground_horizon_color = Color(0.23841545, 0.24389508, 0.25486642, 1)
+sun_angle_max = 17.05
+sun_curve = 0.50453746
+
+[sub_resource type="Sky" id="Sky_noarx"]
+sky_material = SubResource("ProceduralSkyMaterial_a202f")
+
+[sub_resource type="Environment" id="Environment_a0tk4"]
+background_mode = 2
+sky = SubResource("Sky_noarx")
+reflected_light_source = 2
+tonemap_mode = 3
+glow_enabled = true
+glow_intensity = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4xowi"]
+bg_color = Color(0.30237445, 0.17851451, 0, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+shadow_color = Color(0.21960784, 0.12156863, 0, 0.6862745)
+shadow_size = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_noarx"]
+albedo_color = Color(0.07815645, 0.07815645, 0.07815645, 1)
+metallic = 0.44
+roughness = 0.03
+normal_enabled = true
+normal_scale = 0.35
+normal_texture = ExtResource("1_a202f")
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_4xowi"]
+material = SubResource("StandardMaterial3D_noarx")
+size = Vector3(10, 0.3, 30)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4xowi"]
+albedo_color = Color(0.378897, 0.32931376, 0.25049728, 1)
+refraction_enabled = true
+refraction_scale = -0.32
+uv1_triplanar = true
+grow_amount = 0.035
+stencil_flags = 2
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_a202f"]
+material = SubResource("StandardMaterial3D_4xowi")
+size = Vector2(50, 50)
+
+[sub_resource type="Animation" id="Animation_noarx"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.032, 3, 16.142)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_a202f"]
+resource_name = "cam1"
+length = 5.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8147796, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.032, 3, 16.142), Vector3(-3.745, 0.873, 15.463), Vector3(-3.0159965, 1.0267844, -6.956071)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.8147796, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -0.23911011, 0), Vector3(0, -0.9369451, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_a0tk4"]
+_data = {
+&"RESET": SubResource("Animation_noarx"),
+&"cam1": SubResource("Animation_a202f")
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a0tk4"]
+albedo_color = Color(0.6428419, 0.4780844, 0.20487362, 1)
+metallic = 0.76
+roughness = 0.03
+normal_enabled = true
+normal_scale = 3.0
+normal_texture = ExtResource("1_a202f")
+uv1_scale = Vector3(7.115, 7.115, 7.115)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_a202f"]
+material = SubResource("StandardMaterial3D_a0tk4")
+size = Vector3(0.2, 3, 0.25)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3v7ru"]
+emission_enabled = true
+emission = Color(0, 1, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r3fl7"]
+albedo_color = Color(0.77342033, 0.81906635, 0.8607434, 0.7176471)
+metallic = 0.57
+roughness = 0.19
+normal_enabled = true
+normal_scale = 7.07
+normal_texture = ExtResource("1_a202f")
+uv1_scale = Vector3(1.78, 4.115, 1.515)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5t8nk"]
+metallic = 0.5
+roughness = 0.0
+emission = Color(1, 1, 1, 1)
+normal_enabled = true
+normal_scale = 16.0
+normal_texture = ExtResource("1_a202f")
+
+[sub_resource type="TorusMesh" id="TorusMesh_j3e5s"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_obt1j"]
+albedo_color = Color(0, 0, 1, 1)
+metallic = 0.52
+roughness = 0.0
+emission = Color(0, 0, 1, 1)
+normal_enabled = true
+normal_scale = 16.0
+normal_texture = ExtResource("1_a202f")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2yde8"]
+albedo_color = Color(1, 1, 0, 1)
+metallic = 0.53
+roughness = 0.0
+emission_enabled = true
+normal_enabled = true
+normal_scale = 16.0
+normal_texture = ExtResource("1_a202f")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_id0nj"]
+albedo_color = Color(1, 0, 0, 1)
+metallic = 0.41
+roughness = 0.0
+emission_enabled = true
+normal_enabled = true
+normal_scale = 16.0
+normal_texture = ExtResource("1_a202f")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1q667"]
+albedo_color = Color(0, 1, 0, 0.8156863)
+metallic = 1.0
+roughness = 0.12
+normal_enabled = true
+normal_scale = 7.07
+normal_texture = ExtResource("1_a202f")
+backlight = Color(0, 1, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ype4i"]
+albedo_texture = ExtResource("2_noarx")
+roughness = 0.64
+normal_enabled = true
+normal_scale = 16.0
+normal_texture = ExtResource("1_a202f")
+uv1_scale = Vector3(0.695, 1.05, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_riyl1"]
+size = Vector2(2.245, 2.355)
+
+[sub_resource type="Animation" id="Animation_2mu51"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(5.552781e-08, -2.0260305, 3.1415925)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../MeshInstance3D2:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 3.1415927)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../MeshInstance3D3:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 3.1415927)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../MeshInstance3D4:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 3.1415927)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../MeshInstance3D5:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 3.1415927)]
+}
+
+[sub_resource type="Animation" id="Animation_pb8dk"]
+resource_name = "new_animation"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 3.1415927), Vector3(0, 6.2831855, 3.1415927)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../MeshInstance3D2:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 3.1415927), Vector3(0, -6.2831855, 3.1415927)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../MeshInstance3D3:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 3.1415927), Vector3(0, 6.2831855, 3.1415927)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../MeshInstance3D4:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 3.1415927), Vector3(0, -6.2831855, 3.1415927)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../MeshInstance3D5:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 3.1415927), Vector3(0, 6.2831855, 3.1415927)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vmvb8"]
+_data = {
+&"RESET": SubResource("Animation_2mu51"),
+&"new_animation": SubResource("Animation_pb8dk")
+}
+
+[sub_resource type="Animation" id="Animation_3s0n5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D8:material_override:uv1_offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MeshInstance3D7:material_override:uv1_offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MeshInstance3D4:material_override:uv1_offset")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("MeshInstance3D3:material_override:uv1_offset")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("MeshInstance3D2:material_override:uv1_offset")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_4i7mf"]
+resource_name = "portals"
+length = 3.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D8:material_override:uv1_offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(3, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MeshInstance3D7:material_override:uv1_offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-3, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MeshInstance3D4:material_override:uv1_offset")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(3, 0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("MeshInstance3D3:material_override:uv1_offset")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-3, 0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("MeshInstance3D2:material_override:uv1_offset")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(3, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qpkl4"]
+_data = {
+&"RESET": SubResource("Animation_3s0n5"),
+&"portals": SubResource("Animation_4i7mf")
+}
+
+[sub_resource type="TorusMesh" id="TorusMesh_a202f"]
+inner_radius = 0.58
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jka67"]
+albedo_color = Color(0, 1, 0, 1)
+roughness = 0.12
+normal_enabled = true
+normal_scale = -0.66
+normal_texture = ExtResource("1_a202f")
+
+[sub_resource type="TorusMesh" id="TorusMesh_i5arm"]
+inner_radius = 0.91
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wc5p8"]
+albedo_color = Color(0, 0.2889617, 0.06741974, 1)
+metallic = 0.24
+roughness = 0.0
+emission_enabled = true
+emission = Color(0, 1, 0, 1)
+
+[sub_resource type="Animation" id="Animation_4arys"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D4:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, -0.78614867)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MeshInstance3D3:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0.65750045)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MeshInstance3D5:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 1.5707964, 1.5707964)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("OmniLight3D:light_energy")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [16.0]
+}
+
+[sub_resource type="Animation" id="Animation_jsk3o"]
+resource_name = "rot1"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D4:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 2.355444), Vector3(0, 0, -0.7861488)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MeshInstance3D3:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, -2.4840922), Vector3(0, 0, 0.6575003)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MeshInstance3D5:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 1.5707964, 1.5707964), Vector3(0, -1.5707964, 1.5707964)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("OmniLight3D:light_energy")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5271532),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [16.0, 2.133]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6iypd"]
+_data = {
+&"RESET": SubResource("Animation_4arys"),
+&"rot1": SubResource("Animation_jsk3o")
+}
+
+[sub_resource type="TextMesh" id="TextMesh_noarx"]
+text = "Steve"
+font_size = 43
+depth = 0.135
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i5arm"]
+albedo_color = Color(0.30621266, 0.4224812, 1, 1)
+roughness = 0.52
+emission_enabled = true
+emission = Color(0.35408518, 0.4942125, 1, 1)
+
+[sub_resource type="Animation" id="Animation_r3fl7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D2:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_a0tk4"]
+resource_name = "name"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D2:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 6.2831855, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jka67"]
+_data = {
+&"RESET": SubResource("Animation_r3fl7"),
+&"name": SubResource("Animation_a0tk4")
+}
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_a202f"]
+load_path = "res://.godot/imported/NormalMap.png-82ca2c76da853643bde02b235686ac6d.s3tc.ctex"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6iypd"]
+albedo_color = Color(1, 1, 0, 1)
+roughness = 0.12
+normal_enabled = true
+normal_scale = -0.66
+normal_texture = SubResource("CompressedTexture2D_a202f")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tereu"]
+albedo_color = Color(0, 0.2889617, 0.06741974, 1)
+metallic = 0.24
+roughness = 0.0
+emission_enabled = true
+emission = Color(1, 1, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cdqbm"]
+albedo_color = Color(0, 0.2889617, 0.06741974, 1)
+metallic = 0.24
+roughness = 0.0
+emission_enabled = true
+emission = Color(1, 1, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_imku0"]
+albedo_color = Color(0, 0.2889617, 0.06741974, 1)
+metallic = 0.24
+roughness = 0.0
+emission_enabled = true
+emission = Color(1, 1, 0, 1)
+
+[sub_resource type="TextMesh" id="TextMesh_i5arm"]
+text = "Miko"
+font_size = 46
+depth = 0.135
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wlxy5"]
+albedo_color = Color(0.6948111, 0.42588162, 0, 1)
+roughness = 0.52
+emission_enabled = true
+emission = Color(0.9717714, 0.19464424, 0.1461989, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_3v7ru"]
+load_path = "res://.godot/imported/NormalMap.png-82ca2c76da853643bde02b235686ac6d.s3tc.ctex"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tcnuu"]
+roughness = 0.12
+normal_enabled = true
+normal_scale = -0.66
+normal_texture = SubResource("CompressedTexture2D_3v7ru")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tuemg"]
+metallic = 0.24
+roughness = 0.0
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i0g27"]
+metallic = 0.24
+roughness = 0.0
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ealrb"]
+metallic = 0.24
+roughness = 0.0
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+
+[sub_resource type="TextMesh" id="TextMesh_a202f"]
+text = "Dany"
+font_size = 47
+depth = 0.135
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jsnrv"]
+albedo_color = Color(0, 0, 0, 1)
+roughness = 0.0
+emission_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lggff"]
+albedo_color = Color(0, 0, 1, 1)
+roughness = 0.12
+normal_enabled = true
+normal_scale = -0.66
+normal_texture = ExtResource("1_a202f")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s0gvp"]
+albedo_color = Color(0, 0, 1, 1)
+metallic = 0.24
+roughness = 0.0
+emission_enabled = true
+emission = Color(0, 0, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vxd74"]
+albedo_color = Color(0, 0, 1, 1)
+metallic = 0.24
+roughness = 0.0
+emission_enabled = true
+emission = Color(0, 0, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dhlwf"]
+albedo_color = Color(0, 0, 1, 1)
+metallic = 0.24
+roughness = 0.0
+emission_enabled = true
+emission = Color(0, 0, 1, 1)
+
+[sub_resource type="TextMesh" id="TextMesh_wc5p8"]
+text = "Ethan"
+font_size = 39
+depth = 0.135
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5t8nk"]
+load_path = "res://.godot/imported/NormalMap.png-82ca2c76da853643bde02b235686ac6d.s3tc.ctex"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j3e5s"]
+albedo_color = Color(0.5526738, 0.035587613, 0, 1)
+roughness = 0.12
+normal_enabled = true
+normal_scale = -0.66
+normal_texture = SubResource("CompressedTexture2D_5t8nk")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a202f"]
+albedo_color = Color(0.6862745, 0, 0, 1)
+metallic = 0.24
+roughness = 0.0
+emission_enabled = true
+emission = Color(1, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jsk3o"]
+albedo_color = Color(0.6862745, 0, 0, 1)
+metallic = 0.24
+roughness = 0.0
+emission_enabled = true
+emission = Color(1, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4arys"]
+albedo_color = Color(0.6862745, 0, 0, 1)
+metallic = 0.24
+roughness = 0.0
+emission_enabled = true
+emission = Color(1, 0, 0, 1)
+
+[sub_resource type="TextMesh" id="TextMesh_jsk3o"]
+text = "Henry"
+font_size = 45
+depth = 0.135
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nu31w"]
+albedo_color = Color(0.7328554, 0.39594877, 0, 1)
+roughness = 0.52
+emission_enabled = true
+emission = Color(1, 0.69078976, 0.38804033, 1)
+
+[node name="root" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.8660254, -0.0868241, 0.49240392, 0, 0.9848077, 0.17364818, -0.50000006, 0.15038373, -0.8528685, 0, 0, 0)
+light_color = Color(0.9252534, 0.77305114, 0.46989477, 1)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_a0tk4")
+
+[node name="UI" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="bg" type="ColorRect" parent="UI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="start" type="Label" parent="UI/bg"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.43489584
+anchor_top = 0.50617284
+anchor_right = 0.5486111
+anchor_bottom = 0.60339504
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxFlat_4xowi")
+text = "Start"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="scape" type="Node3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="scape"]
+mesh = SubResource("BoxMesh_4xowi")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="scape"]
+transform = Transform3D(1.3414897, 0, 0, 0, 1, 0, 0, 0, 1.8887649, 0, -0.081236124, 0)
+mesh = SubResource("PlaneMesh_a202f")
+
+[node name="Camera3D" type="Camera3D" parent="scape"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.032, 3, 16.142)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="scape"]
+libraries = {
+&"": SubResource("AnimationLibrary_a0tk4")
+}
+autoplay = "cam1"
+speed_scale = 0.29
+movie_quit_on_finish = true
+
+[node name="Node3D2" type="Node3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3102555, 1.5941937, -0.67205334)
+mesh = SubResource("BoxMesh_a202f")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Node3D2/MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5.400134)
+mesh = SubResource("BoxMesh_a202f")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Node3D2/MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -11.396291)
+mesh = SubResource("BoxMesh_a202f")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Node3D2/MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.3046746)
+mesh = SubResource("BoxMesh_a202f")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Node3D2/MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 13.747249)
+mesh = SubResource("BoxMesh_a202f")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Node3D2/MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 9.079364)
+mesh = SubResource("BoxMesh_a202f")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Node3D2"]
+transform = Transform3D(0.3092823, 0, 0, 0, 0.03816706, 0, 0, 0, 120.89514, 2.3949366, 2.839146, 0.4868517)
+mesh = SubResource("BoxMesh_a202f")
+surface_material_override/0 = SubResource("StandardMaterial3D_3v7ru")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Node3D2"]
+transform = Transform3D(31.746887, 0, 0, 0, 0.09860212, 0, 0, 0, 123.26793, -0.3144989, 3.0132859, 0.4868517)
+material_override = SubResource("StandardMaterial3D_r3fl7")
+mesh = SubResource("BoxMesh_a202f")
+
+[node name="Label3D" type="Label3D" parent="Node3D2/MeshInstance3D6"]
+transform = Transform3D(0.022847833, 0, 0, 0, 7.5178704, 0, 0, 0, 0.042948425, 0.010752132, -0.15645218, 0.1250099)
+modulate = Color(0, 1, 0, 1)
+text = "lobby"
+font_size = 52
+outline_size = 127
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Node3D2"]
+transform = Transform3D(-6.1824046e-08, 1, 0, -1.4143693, -4.371139e-08, 0, 0, 0, 2.9441373, 2, 1.4901485, -9.062801)
+material_override = SubResource("StandardMaterial3D_5t8nk")
+mesh = SubResource("TorusMesh_j3e5s")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Node3D2"]
+transform = Transform3D(-6.1824046e-08, 1, 0, -1.4143693, -4.371139e-08, 0, 0, 0, 2.5076327, 2, 1.4901485, -3.3733592)
+material_override = SubResource("StandardMaterial3D_obt1j")
+mesh = SubResource("TorusMesh_j3e5s")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Node3D2"]
+transform = Transform3D(-6.477755e-08, 1, 0, -1.4819376, -4.371139e-08, 0, 0, 0, 2.2582426, 2, 1.4901485, 1.4658644)
+material_override = SubResource("StandardMaterial3D_2yde8")
+mesh = SubResource("TorusMesh_j3e5s")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Node3D2"]
+transform = Transform3D(-6.1824046e-08, 1, 0, -1.4143693, -4.371139e-08, 0, 0, 0, 2.2585387, 2, 1.4901485, 6.029883)
+material_override = SubResource("StandardMaterial3D_id0nj")
+mesh = SubResource("TorusMesh_j3e5s")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Node3D2"]
+transform = Transform3D(-6.1824046e-08, 1, 0, -1.4143693, -4.371139e-08, 0, 0, 0, 2.1746094, 2, 1.4901485, 10.799398)
+material_override = SubResource("StandardMaterial3D_1q667")
+mesh = SubResource("TorusMesh_j3e5s")
+
+[node name="OmniLight3D" type="SpotLight3D" parent="Node3D2/MeshInstance3D8"]
+transform = Transform3D(0.70702887, 3.279389e-08, 1.5434185e-08, 1.9763778e-08, 0.044081964, -0.99902785, -2.1750976e-08, 0.45940566, 0.02027121, 0.033680797, -1.8913889, 0)
+light_color = Color(0, 1, 0, 1)
+light_energy = 16.0
+light_indirect_energy = 0.0
+light_volumetric_fog_energy = 0.0
+light_size = 0.216
+light_specular = 16.0
+spot_range = 3.4918823
+spot_angle = 39.68542
+
+[node name="OmniLight3D2" type="SpotLight3D" parent="Node3D2/MeshInstance3D8"]
+transform = Transform3D(0.70702887, 3.279389e-08, 1.5434185e-08, 1.9763778e-08, 0.04408196, -0.99902785, -2.1750976e-08, 0.45940566, 0.020271208, 0.033680797, -1.8913888, -2.1864533)
+light_color = Color(1, 0, 0, 1)
+light_energy = 16.0
+light_indirect_energy = 0.0
+light_volumetric_fog_energy = 0.0
+light_size = 0.216
+light_specular = 16.0
+spot_range = 3.4918823
+spot_angle = 40.37812
+
+[node name="OmniLight3D3" type="SpotLight3D" parent="Node3D2/MeshInstance3D8"]
+transform = Transform3D(0.70702887, 3.279389e-08, 1.5434185e-08, 1.9763778e-08, 0.044081956, -0.99902785, -2.1750976e-08, 0.45940566, 0.020271206, 0.033680797, -1.8913887, -4.222186)
+light_color = Color(1, 1, 0, 1)
+light_energy = 16.0
+light_indirect_energy = 0.0
+light_volumetric_fog_energy = 0.0
+light_size = 0.216
+light_specular = 16.0
+spot_range = 3.4918823
+spot_angle = 40.37812
+
+[node name="OmniLight3D4" type="SpotLight3D" parent="Node3D2/MeshInstance3D8"]
+transform = Transform3D(0.70702887, 3.279389e-08, 1.5434185e-08, 1.9763778e-08, 0.044081945, -0.99902785, -2.1750976e-08, 0.45940566, 0.0202712, 0.033680797, -1.8913883, -6.5092044)
+light_color = Color(0, 0, 1, 1)
+light_energy = 16.0
+light_indirect_energy = 0.0
+light_volumetric_fog_energy = 0.0
+light_size = 0.216
+light_specular = 16.0
+spot_range = 3.4918823
+spot_angle = 40.37812
+
+[node name="OmniLight3D5" type="SpotLight3D" parent="Node3D2/MeshInstance3D8"]
+transform = Transform3D(0.70702887, 3.279389e-08, 1.5434184e-08, 1.9763778e-08, 0.044081934, -0.99902785, -2.1750976e-08, 0.45940566, 0.020271197, 0.033680797, -1.8913879, -9.089898)
+light_energy = 16.0
+light_indirect_energy = 0.0
+light_volumetric_fog_energy = 0.0
+light_size = 0.216
+light_specular = 16.0
+spot_range = 3.4918823
+spot_angle = 43.57924
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D2/MeshInstance3D8"]
+transform = Transform3D(0.28006223, 1.1626139e-07, -0.5103281, 9.618115e-08, -0.9999993, -3.1550574e-08, -0.5721078, -1.1120395e-07, -0.24981941, 1.1920929e-07, 0.109451294, 0)
+material_override = SubResource("StandardMaterial3D_ype4i")
+mesh = SubResource("PlaneMesh_riyl1")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Node3D2/MeshInstance3D8/MeshInstance3D"]
+libraries = {
+&"": SubResource("AnimationLibrary_vmvb8")
+}
+autoplay = "new_animation"
+speed_scale = 0.36
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Node3D2/MeshInstance3D8"]
+transform = Transform3D(-0.6369788, 8.7422706e-08, 0, -5.5686456e-08, -0.9999992, 0, 0, 0, 0.5681941, 1.1920929e-07, 0.109451294, -2.1907299)
+material_override = SubResource("StandardMaterial3D_ype4i")
+mesh = SubResource("PlaneMesh_riyl1")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Node3D2/MeshInstance3D8"]
+transform = Transform3D(-0.63697875, 8.7422706e-08, 0, -5.568645e-08, -0.99999917, 0, 0, 0, 0.5681941, 1.1920929e-07, 0.109451294, -4.137075)
+material_override = SubResource("StandardMaterial3D_ype4i")
+mesh = SubResource("PlaneMesh_riyl1")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Node3D2/MeshInstance3D8"]
+transform = Transform3D(-0.6369786, 8.742269e-08, 0, -5.568644e-08, -0.99999905, 0, 0, 0, 0.56819403, 1.1920929e-07, 0.109451294, -6.5769377)
+material_override = SubResource("StandardMaterial3D_ype4i")
+mesh = SubResource("PlaneMesh_riyl1")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Node3D2/MeshInstance3D8"]
+transform = Transform3D(-0.6369785, 8.7422684e-08, 0, -5.568643e-08, -0.9999989, 0, 0, 0, 0.56819403, 1.1920929e-07, 0.109451294, -9.14353)
+material_override = SubResource("StandardMaterial3D_ype4i")
+mesh = SubResource("PlaneMesh_riyl1")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Node3D2"]
+libraries = {
+&"": SubResource("AnimationLibrary_qpkl4")
+}
+autoplay = "portals"
+speed_scale = 0.2
+
+[node name="Node3D3" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.3230009)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Node3D3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1576555, 0.88799715, 10.519799)
+light_color = Color(5.9441477e-06, 0.613276, 0.1411508, 1)
+light_energy = 16.0
+omni_range = 4.0
+omni_attenuation = 3.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1948311, 0.08975196, 10.551781)
+mesh = SubResource("TorusMesh_a202f")
+surface_material_override/0 = SubResource("StandardMaterial3D_jka67")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Node3D3"]
+transform = Transform3D(0.79152226, -0.6111403, 0, 0.6111403, 0.79152226, 0, 0, 0, 1, -1.1948311, 0.7054932, 10.551781)
+mesh = SubResource("TorusMesh_i5arm")
+surface_material_override/0 = SubResource("StandardMaterial3D_wc5p8")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Node3D3"]
+transform = Transform3D(0.7065758, 0.7076372, 0, -0.7076372, 0.7065758, 0, 0, 0, 1, -1.1948311, 0.7054932, 10.551781)
+mesh = SubResource("TorusMesh_i5arm")
+surface_material_override/0 = SubResource("StandardMaterial3D_wc5p8")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Node3D3"]
+transform = Transform3D(1.9106853e-15, 4.3711385e-08, 0.9999999, 0.9999999, -4.3711385e-08, 0, 4.3711385e-08, 0.9999999, -4.3711385e-08, -1.1948311, 0.7054932, 10.551781)
+mesh = SubResource("TorusMesh_i5arm")
+surface_material_override/0 = SubResource("StandardMaterial3D_wc5p8")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Node3D3"]
+libraries = {
+&"": SubResource("AnimationLibrary_6iypd")
+}
+autoplay = "rot1"
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Node3D3"]
+transform = Transform3D(1.5000001, 0, 0, 0, 1.5, 0, 0, 0, 1.5000001, -1.3036647, 0.84930164, 10.72024)
+mesh = SubResource("TextMesh_noarx")
+surface_material_override/0 = SubResource("StandardMaterial3D_i5arm")
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="Node3D3"]
+libraries = {
+&"": SubResource("AnimationLibrary_jka67")
+}
+autoplay = "name"
+speed_scale = 0.2
+
+[node name="Node3D4" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9.080912)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Node3D4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1576555, 0.88799715, 10.519799)
+light_color = Color(1, 1, 0, 1)
+light_energy = 16.0
+omni_range = 4.0
+omni_attenuation = 3.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1948311, 0.08975196, 10.551781)
+mesh = SubResource("TorusMesh_a202f")
+surface_material_override/0 = SubResource("StandardMaterial3D_6iypd")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Node3D4"]
+transform = Transform3D(0.79152226, -0.6111403, 0, 0.6111403, 0.79152226, 0, 0, 0, 1, -1.1948311, 0.7054932, 10.551781)
+mesh = SubResource("TorusMesh_i5arm")
+surface_material_override/0 = SubResource("StandardMaterial3D_tereu")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Node3D4"]
+transform = Transform3D(0.7065758, 0.7076372, 0, -0.7076372, 0.7065758, 0, 0, 0, 1, -1.1948311, 0.7054932, 10.551781)
+mesh = SubResource("TorusMesh_i5arm")
+surface_material_override/0 = SubResource("StandardMaterial3D_cdqbm")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Node3D4"]
+transform = Transform3D(1.9106853e-15, 4.3711385e-08, 0.9999999, 0.9999999, -4.3711385e-08, 0, 4.3711385e-08, 0.9999999, -4.3711385e-08, -1.1948311, 0.7054932, 10.551781)
+mesh = SubResource("TorusMesh_i5arm")
+surface_material_override/0 = SubResource("StandardMaterial3D_imku0")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Node3D4"]
+libraries = {
+&"": SubResource("AnimationLibrary_6iypd")
+}
+autoplay = "rot1"
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Node3D4"]
+transform = Transform3D(1.5000001, 0, 0, 0, 1.5, 0, 0, 0, 1.5000001, -1.3036647, 0.84930164, 10.72024)
+mesh = SubResource("TextMesh_i5arm")
+surface_material_override/0 = SubResource("StandardMaterial3D_wlxy5")
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="Node3D4"]
+libraries = {
+&"": SubResource("AnimationLibrary_jka67")
+}
+autoplay = "name"
+speed_scale = 0.2
+
+[node name="Node3D5" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -19.615225)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Node3D5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1576555, 0.88799715, 10.519799)
+light_energy = 16.0
+omni_range = 4.0
+omni_attenuation = 3.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1948311, 0.08975196, 10.551781)
+mesh = SubResource("TorusMesh_a202f")
+surface_material_override/0 = SubResource("StandardMaterial3D_tcnuu")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Node3D5"]
+transform = Transform3D(0.79152226, -0.6111403, 0, 0.6111403, 0.79152226, 0, 0, 0, 1, -1.1948311, 0.7054932, 10.551781)
+mesh = SubResource("TorusMesh_i5arm")
+surface_material_override/0 = SubResource("StandardMaterial3D_tuemg")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Node3D5"]
+transform = Transform3D(0.7065758, 0.7076372, 0, -0.7076372, 0.7065758, 0, 0, 0, 1, -1.1948311, 0.7054932, 10.551781)
+mesh = SubResource("TorusMesh_i5arm")
+surface_material_override/0 = SubResource("StandardMaterial3D_i0g27")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Node3D5"]
+transform = Transform3D(1.9106853e-15, 4.3711385e-08, 0.9999999, 0.9999999, -4.3711385e-08, 0, 4.3711385e-08, 0.9999999, -4.3711385e-08, -1.1948311, 0.7054932, 10.551781)
+mesh = SubResource("TorusMesh_i5arm")
+surface_material_override/0 = SubResource("StandardMaterial3D_ealrb")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Node3D5"]
+libraries = {
+&"": SubResource("AnimationLibrary_6iypd")
+}
+autoplay = "rot1"
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Node3D5"]
+transform = Transform3D(1.5000001, 0, 0, 0, 1.5, 0, 0, 0, 1.5000001, -1.3036647, 0.8474493, 10.692038)
+mesh = SubResource("TextMesh_a202f")
+surface_material_override/0 = SubResource("StandardMaterial3D_jsnrv")
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="Node3D5"]
+libraries = {
+&"": SubResource("AnimationLibrary_jka67")
+}
+autoplay = "name"
+speed_scale = 0.2
+
+[node name="Node3D6" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -13.86775)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Node3D6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1576555, 0.88799715, 10.519799)
+light_color = Color(0, 0, 1, 1)
+light_energy = 16.0
+omni_range = 4.0
+omni_attenuation = 3.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1948311, 0.08975196, 10.551781)
+mesh = SubResource("TorusMesh_a202f")
+surface_material_override/0 = SubResource("StandardMaterial3D_lggff")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Node3D6"]
+transform = Transform3D(0.79152226, -0.6111403, 0, 0.6111403, 0.79152226, 0, 0, 0, 1, -1.1948311, 0.7054932, 10.551781)
+mesh = SubResource("TorusMesh_i5arm")
+surface_material_override/0 = SubResource("StandardMaterial3D_s0gvp")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Node3D6"]
+transform = Transform3D(0.7065758, 0.7076372, 0, -0.7076372, 0.7065758, 0, 0, 0, 1, -1.1948311, 0.7054932, 10.551781)
+mesh = SubResource("TorusMesh_i5arm")
+surface_material_override/0 = SubResource("StandardMaterial3D_vxd74")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Node3D6"]
+transform = Transform3D(1.9106853e-15, 4.3711385e-08, 0.9999999, 0.9999999, -4.3711385e-08, 0, 4.3711385e-08, 0.9999999, -4.3711385e-08, -1.1948311, 0.7054932, 10.551781)
+mesh = SubResource("TorusMesh_i5arm")
+surface_material_override/0 = SubResource("StandardMaterial3D_dhlwf")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Node3D6"]
+libraries = {
+&"": SubResource("AnimationLibrary_6iypd")
+}
+autoplay = "rot1"
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Node3D6"]
+transform = Transform3D(1.5000001, 0, 0, 0, 1.5, 0, 0, 0, 1.5000001, -1.3036647, 0.84930164, 10.72024)
+mesh = SubResource("TextMesh_wc5p8")
+surface_material_override/0 = SubResource("StandardMaterial3D_i5arm")
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="Node3D6"]
+libraries = {
+&"": SubResource("AnimationLibrary_jka67")
+}
+autoplay = "name"
+speed_scale = 0.2
+
+[node name="Node3D7" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.505945)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Node3D7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1576555, 0.88799715, 10.519799)
+light_color = Color(0.88030607, 0.24273866, 0, 1)
+light_energy = 16.0
+omni_range = 4.0
+omni_attenuation = 3.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1948311, 0.08975196, 10.551781)
+mesh = SubResource("TorusMesh_a202f")
+surface_material_override/0 = SubResource("StandardMaterial3D_j3e5s")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Node3D7"]
+transform = Transform3D(0.79152226, -0.6111403, 0, 0.6111403, 0.79152226, 0, 0, 0, 1, -1.1948311, 0.7054932, 10.551781)
+mesh = SubResource("TorusMesh_i5arm")
+surface_material_override/0 = SubResource("StandardMaterial3D_a202f")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Node3D7"]
+transform = Transform3D(0.7065758, 0.7076372, 0, -0.7076372, 0.7065758, 0, 0, 0, 1, -1.1948311, 0.7054932, 10.551781)
+mesh = SubResource("TorusMesh_i5arm")
+surface_material_override/0 = SubResource("StandardMaterial3D_jsk3o")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Node3D7"]
+transform = Transform3D(1.9106853e-15, 4.3711385e-08, 0.9999999, 0.9999999, -4.3711385e-08, 0, 4.3711385e-08, 0.9999999, -4.3711385e-08, -1.1948311, 0.7054932, 10.551781)
+mesh = SubResource("TorusMesh_i5arm")
+surface_material_override/0 = SubResource("StandardMaterial3D_4arys")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Node3D7"]
+libraries = {
+&"": SubResource("AnimationLibrary_6iypd")
+}
+autoplay = "rot1"
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Node3D7"]
+transform = Transform3D(1.5000001, 0, 0, 0, 1.5, 0, 0, 0, 1.5000001, -1.3036647, 0.84930164, 10.72024)
+mesh = SubResource("TextMesh_jsk3o")
+surface_material_override/0 = SubResource("StandardMaterial3D_nu31w")
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="Node3D7"]
+libraries = {
+&"": SubResource("AnimationLibrary_jka67")
+}
+autoplay = "name"
+speed_scale = 0.2
